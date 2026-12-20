@@ -9,5 +9,10 @@ fn main() {
     let bad = datafile_sas::read_dataset(1000, cs[..], 3);
     assert(!bad.ok && bad.rc == 1);
     assert(datafile_sas::sas_diagnostic(bad.rc) == "invalid_sas_page_size");
+
+    let b2 = datafile_sas::read_dataset(65536, cs[..], 0);
+    assert(!b2.ok && b2.rc == 2);
+    assert(datafile_sas::sas_diagnostic(0) == "ok");
+    assert(datafile_sas::sas_diagnostic(2) == "empty_or_invalid_sas_table");
     print("E2E OK");
 }

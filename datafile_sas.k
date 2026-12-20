@@ -1,7 +1,7 @@
 namespace datafile_sas;
 
 import std;
-import .internal.core;
+import .internal.datafile_sas_core;
 
 struct SasSummary {
     ok:            bool = false,
@@ -18,7 +18,7 @@ fn sas_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn read_dataset(page_size: i64, cells: const i64[:], n: i64) -> SasSummary {
-    if !core::valid_sas_page(page_size) {
+    if !datafile_sas_core::valid_sas_page(page_size) {
         return SasSummary { ok: false, rc: 1, .. };
     }
     if n <= 0 || n > cells.len {

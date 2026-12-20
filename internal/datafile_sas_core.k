@@ -1,4 +1,4 @@
-namespace core;
+namespace datafile_sas_core;
 
 import std;
 

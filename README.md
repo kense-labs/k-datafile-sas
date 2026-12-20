@@ -1,6 +1,6 @@
 # k-datafile-sas
 
-K1930 · 统计数据文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1930 · 统计数据文件 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SAS7BDAT 统计数据集元信息解析与缺失值统计，校验页大小、行列计数并隔离 SAS 缺失哨兵值 (-999999)。
 
@@ -11,7 +11,7 @@ SAS7BDAT 统计数据集元信息解析与缺失值统计，校验页大小、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import datafile_sas;`：
 
 ```sh
-k add kense-labs/k-datafile-sas --version "^0.1.0"
+k add kense-labs/k-datafile-sas --version "^0.1.1"
 k lock
 k audit
 ```

@@ -11,13 +11,13 @@ struct SasSummary {
     valid_sum:     i64  = 0,
 }
 
-fn sas_diagnostic(rc: i64) -> const u8[:] {
+inline fn sas_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_sas_page_size"; }
     return "empty_or_invalid_sas_table";
 }
 
-fn read_dataset(page_size: i64, cells: const i64[:], n: i64) -> SasSummary {
+inline fn read_dataset(page_size: i64, cells: const i64[:], n: i64) -> SasSummary {
     if !datafile_sas_core::valid_sas_page(page_size) {
         return SasSummary { ok: false, rc: 1, .. };
     }
